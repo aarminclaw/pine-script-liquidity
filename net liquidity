@@ -1,0 +1,22 @@
+//@version=6
+indicator("US Net Liquidity (Fed - TGA - RRP)", overlay=false)
+
+// FRED symbols
+fed_balance = request.security("FRED:WALCL", "D", close)
+tga         = request.security("FRED:WTREGEN", "D", close)
+rrp         = request.security("FRED:RRPONTSYD", "D", close)
+
+// Net Liquidity calculation
+net_liquidity = fed_balance - tga - rrp
+
+// Plot components
+plot(fed_balance, title="Fed Balance Sheet (WALCL)", color=color.blue)
+plot(tga, title="Treasury General Account (WTREGEN)", color=color.orange)
+plot(rrp, title="Reverse Repo (RRPONTSYD)", color=color.red)
+
+// Plot net liquidity
+plot(net_liquidity, title="Net Liquidity", color=color.green, linewidth=2)
+
+// Optional: display in trillions
+net_liq_trillions = net_liquidity / 1000000
+plot(net_liq_trillions, title="Net Liquidity (Trillions)", color=color.lime, linewidth=3)
